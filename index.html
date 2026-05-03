@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.18), transparent 30%),
+                linear-gradient(135deg, #020617, #0f172a, #111827);
+
+            color: #e5e7eb;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* CLOUDS */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            filter: blur(20px);
+        }
+
+        .cloud1 {
+            width: 300px;
+            height: 120px;
+            top: 20%;
+            left: -300px;
+            animation: moveCloud 60s linear infinite
+        }
+
+        .cloud2 {
+            width: 400px;
+            height: 150px;
+            top: 40%;
+            left: -400px;
+            animation: moveCloud 90s linear infinite
+        }
+
+        .cloud3 {
+            width: 250px;
+            height: 100px;
+            top: 60%;
+            left: -250px;
+            animation: moveCloud 70s linear infinite
+        }
+
+        @keyframes moveCloud {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(150vw)
+            }
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            background:
+                radial-gradient(circle at top, rgba(59, 130, 246, 0.15), transparent 35%),
+                linear-gradient(to bottom, #020617, #000);
+
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 140px;
+            height: 140px;
+
+            border-radius: 50%;
+            object-fit: cover;
+
+            border: 3px solid rgba(255, 255, 255, 0.2);
+
+            box-shadow:
+                0 0 30px rgba(59, 130, 246, 0.45),
+                0 0 80px rgba(59, 130, 246, 0.18);
+
+            margin-bottom: 20px;
+
+            z-index: 2;
+
+            transition: 0.4s ease;
+        }
+
+        .hero img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 700;
+
+            background: linear-gradient(to right, #fff, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            margin-bottom: 10px;
+
+            z-index: 2;
+            text-shadow:
+                0 0 25px rgba(59, 130, 246, 0.35);
+        }
+
+        .hero h2 {
+            color: #94a3b8;
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 25px;
+            z-index: 2;
+        }
+
+        .hero button {
+            padding: 14px 30px;
+
+            border: none;
+            border-radius: 999px;
+
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 30px rgba(59, 130, 246, 0.35);
+
+            transition: 0.35s ease;
+
+            z-index: 2;
+        }
+
+        .hero button:hover {
+            transform: translateY(-4px) scale(1.03);
+
+            box-shadow:
+                0 15px 40px rgba(59, 130, 246, 0.5);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(to bottom,
+                    rgba(0, 0, 0, 0.1),
+                    rgba(0, 0, 0, 0.45));
+
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero button::before,
+        .nav-btn button::before {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.25),
+                    transparent);
+
+            transform: translateX(-100%);
+
+            transition: 0.6s;
+        }
+
+        .hero button:hover::before,
+        .nav-btn button:hover::before {
+            transform: translateX(100%);
+        }
+
+        .hero button,
+        .nav-btn button {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-desc {
+            color: #cbd5e1;
+
+            font-size: 16px;
+            font-weight: 400;
+
+            margin-bottom: 20px;
+
+            letter-spacing: 0.5px;
+
+            z-index: 2;
+        }
+
+        .hero-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 10px 18px;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 999px;
+
+            backdrop-filter: blur(10px);
+
+            margin-bottom: 30px;
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+
+            z-index: 2;
+        }
+
+        .hero-status span {
+            width: 10px;
+            height: 10px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+            box-shadow:
+                0 0 15px #22c55e;
+
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.4);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* RAIN */
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1
+        }
+
+        canvas {
+            opacity: 0.9;
+            filter: blur(0.2px);
+        }
+
+        /* LIGHTNING */
+        .flash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: fit-content;
+            padding: 14px 28px;
+
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border-radius: 999px;
+
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+            z-index: 1000;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            cursor: pointer;
+
+            padding: 10px 16px;
+            border-radius: 999px;
+
+            transition: 0.35s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: white;
+
+            background: rgba(59, 130, 246, 0.18);
+
+            box-shadow:
+                0 0 20px rgba(59, 130, 246, 0.35);
+        }
+
+        nav a.active {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+
+            box-shadow:
+                0 0 25px rgba(59, 130, 246, 0.5);
+        }
+
+        /* PAGES */
+        #pages-container {
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            position: absolute;
+
+            width: 100%;
+            min-height: 100vh;
+
+            top: 0;
+            left: 0;
+
+            justify-content: flex-start;
+            align-items: center;
+            flex-direction: column;
+
+            text-align: center;
+
+            padding: 140px 20px 60px;
+
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s ease;
+
+            overflow-y: auto;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .edu-container {
+            margin-top: 35px;
+        }
+
+        .edu-card {
+            min-height: 180px;
+        }
+
+        .card {
+            margin-top: 30px;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 2;
+            overflow-y: auto;
+            animation: pageFade 0.7s ease;
+        }
+
+        .page.exit-left {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .page.exit-right {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .page {
+            will-change: transform, opacity;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        h2::after {
+            margin: 10px auto 0;
+        }
+
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glowIn {
+            from {
+                filter: blur(5px);
+                opacity: 0
+            }
+
+            to {
+                filter: blur(0);
+                opacity: 1
+            }
+        }
+
+        .content {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        h2 {
+            font-size: 38px;
+            font-weight: 700;
+
+            background: linear-gradient(to right, #ffffff, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            margin-bottom: 14px;
+
+            letter-spacing: 1px;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #3b82f6;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            padding: 28px;
+            border-radius: 24px;
+
+            margin-top: 20px;
+
+            box-shadow:
+                0 10px 40px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+            transition: 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 50px rgba(59, 130, 246, 0.18);
+        }
+
+        .nav-btn {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .nav-btn button {
+            padding: 12px 24px;
+
+            border: none;
+            border-radius: 14px;
+
+            background: rgba(59, 130, 246, 0.18);
+
+            color: white;
+            font-weight: 600;
+
+            backdrop-filter: blur(10px);
+
+            cursor: pointer;
+
+            transition: 0.35s ease;
+        }
+
+        .nav-btn button:hover {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 30px rgba(59, 130, 246, 0.35);
+        }
+
+
+        .edu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .edu-card {
+            background: rgba(255, 255, 255, 0.04);
+
+            border-radius: 24px;
+            overflow: hidden;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            transition: 0.4s ease;
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .edu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+
+            box-shadow:
+                0 20px 50px rgba(59, 130, 246, 0.25);
+        }
+
+
+        .edu-info p,
+        .card {
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .card:hover {
+            transform:
+                rotateX(4deg) rotateY(-4deg) translateY(-10px);
+        }
+
+        .edu-card img {
+            transition: 0.5s ease;
+        }
+
+        .edu-card:hover img {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+
+        .edu-info p {
+            margin-top: 8px;
+        }
+
+        .project-tag {
+            display: inline-block;
+
+            margin-top: 12px;
+            padding: 6px 12px;
+
+            border-radius: 999px;
+
+            background: rgba(59, 130, 246, 0.15);
+
+            color: #93c5fd;
+
+            font-size: 12px;
+        }
+
+        .edu-info h3 {
+            color: #3b82f6;
+            margin-bottom: 5px;
+        }
+
+        .edu-info p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* ===== FOG EFFECT ===== */
+        .fog {
+            position: absolute;
+
+            width: 200%;
+            height: 100%;
+
+            background:
+                radial-gradient(circle,
+                    rgba(255, 255, 255, 0.06) 0%,
+                    transparent 70%);
+
+            filter: blur(80px);
+
+            animation: fogMove 45s linear infinite;
+
+            z-index: 1;
+
+            opacity: 0.5;
+        }
+
+        .fog2 {
+            animation-duration: 70s;
+            opacity: 0.25;
+        }
+
+        @keyframes fogMove {
+            from {
+                transform: translateX(-20%);
+            }
+
+            to {
+                transform: translateX(20%);
+            }
+        }
+
+        .cursor-glow {
+            position: fixed;
+
+            width: 280px;
+            height: 280px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(circle,
+                    rgba(59, 130, 246, 0.18) 0%,
+                    rgba(59, 130, 246, 0.08) 30%,
+                    transparent 70%);
+
+            pointer-events: none;
+
+            transform: translate(-50%, -50%);
+
+            z-index: 0;
+
+            transition:
+                width 0.3s ease,
+                height 0.3s ease;
+
+            mix-blend-mode: screen;
+        }
+
+        .aurora {
+            position: absolute;
+
+            width: 700px;
+            height: 700px;
+
+            border-radius: 50%;
+
+            filter: blur(120px);
+
+            opacity: 0.18;
+
+            animation: auroraMove 18s ease-in-out infinite alternate;
+
+            z-index: 0;
+        }
+
+        .aurora1 {
+            background: #3b82f6;
+            top: -150px;
+            left: -150px;
+        }
+
+        .aurora2 {
+            background: #8b5cf6;
+            bottom: -200px;
+            right: -150px;
+
+            animation-duration: 25s;
+        }
+
+        @keyframes auroraMove {
+            from {
+                transform: translateY(0) translateX(0) scale(1);
+            }
+
+            to {
+                transform: translateY(40px) translateX(30px) scale(1.15);
+            }
+        }
+
+        .particles {
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+
+            background-size: 40px 40px;
+
+            opacity: 0.25;
+
+            animation: particleMove 40s linear infinite;
+
+            z-index: 0;
+        }
+
+        @keyframes particleMove {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-100px);
+            }
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+
+            background: #020617;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            gap: 20px;
+
+            z-index: 99999;
+
+            transition: 1s ease;
+        }
+
+        .loader-ring {
+            width: 90px;
+            height: 90px;
+
+            border-radius: 50%;
+
+            border: 4px solid rgba(255, 255, 255, 0.08);
+            border-top: 4px solid #3b82f6;
+
+            animation: spin 1s linear infinite;
+        }
+
+        #loader h2 {
+            color: white;
+            font-size: 18px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+
+            nav {
+                width: 92%;
+
+                left: 50%;
+                transform: translateX(-50%);
+
+                overflow-x: auto;
+                flex-wrap: nowrap;
+
+                justify-content: flex-start;
+
+                gap: 8px;
+
+                padding: 10px 12px;
+
+                border-radius: 16px;
+
+                scrollbar-width: none;
+            }
+
+            nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            nav a {
+                white-space: nowrap;
+
+                flex-shrink: 0;
+
+                padding: 8px 14px;
+
+                border-radius: 12px;
+
+                font-size: 13px;
+            }
+
+        }
+
+        /* HP kecil */
+        @media screen and (max-width: 480px) {
+            h2 {
+                font-size: 20px;
+            }
+
+            nav {
+                font-size: 12px;
+            }
+
+            .hero button {
+                padding: 10px 18px;
+                font-size: 13px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#3b82f6, #6366f1);
+            border-radius: 999px;
+        }
+
+        .skills-container {
+            margin-top: 30px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .skill-box {
+            background: rgba(255, 255, 255, 0.05);
+
+            padding: 24px;
+
+            border-radius: 20px;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-title {
+            display: flex;
+            justify-content: space-between;
+
+            margin-bottom: 14px;
+
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 12px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border-radius: 999px;
+
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+
+            border-radius: 999px;
+
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+
+            box-shadow:
+                0 0 20px rgba(59, 130, 246, 0.35);
+
+            animation: fillAnim 2s ease;
+        }
+
+        .html {
+            width: 90%;
+        }
+
+        .css {
+            width: 85%;
+        }
+
+        .js {
+            width: 70%;
+        }
+
+        .ui {
+            width: 80%;
+        }
+
+        @keyframes fillAnim {
+            from {
+                width: 0;
+            }
+        }
+
+        /* =========================
+   HOBI
+========================= */
+
+        #hobi .edu-container {
+            grid-template-columns: 1fr;
+            max-width: 900px;
+            margin: 35px auto;
+            gap: 24px;
+        }
+
+        #hobi .edu-card {
+            min-height: auto;
+            padding: 10px;
+        }
+
+        #hobi .edu-info {
+            padding: 25px;
+        }
+
+        /* =========================
+   KONTAK
+========================= */
+
+        #kontak .edu-container {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 35px;
+        }
+
+        #kontak .edu-card {
+            min-height: 150px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 10px 20px;
+        }
+
+        #kontak .edu-info {
+            width: 100%;
+        }
+
+        #kontak .edu-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        #kontak .edu-info p {
+            font-size: 16px;
+            word-break: break-word;
+        }
+
+        /* =========================
+   PROJECT SECTION
+========================= */
+
+        #project .edu-container {
+            grid-template-columns: 1fr;
+            max-width: 950px;
+            margin: 35px auto;
+        }
+
+        #project .edu-card {
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        /* GAMBAR PROJECT */
+        #project .edu-card img {
+            width: 100%;
+
+            height: 320px;
+
+            object-fit: cover;
+            object-position: center;
+
+            display: block;
+
+            transition:
+                transform 0.7s ease,
+                filter 0.7s ease;
+        }
+
+        /* HOVER */
+        #project .edu-card:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.08);
+        }
+
+        /* INFO */
+        #project .edu-info {
+            padding: 24px;
+        }
+
+        #project .edu-info h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        #project .edu-info p {
+            font-size: 16px;
+        }
+
+        /* =========================
+   PENDIDIKAN
+========================= */
+
+        #pendidikan .edu-container {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 28px;
+
+            margin-top: 35px;
+        }
+
+        /* CARD */
+        #pendidikan .edu-card {
+            overflow: hidden;
+
+            border-radius: 24px;
+
+            background: rgba(255, 255, 255, 0.04);
+
+            backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            transition:
+                transform 0.5s ease,
+                box-shadow 0.5s ease;
+        }
+
+        /* IMAGE */
+        #pendidikan .edu-card img {
+            width: 100%;
+
+            height: 220px;
+
+            object-fit: cover;
+            object-position: center;
+
+            display: block;
+
+            transition:
+                transform 0.7s ease,
+                filter 0.7s ease;
+        }
+
+        /* HOVER */
+        #pendidikan .edu-card:hover img {
+            transform: scale(1.06);
+            filter: brightness(1.05);
+        }
+
+        /* INFO */
+        #pendidikan .edu-info {
+            padding: 22px;
+        }
+
+        #pendidikan .edu-info h3 {
+            font-size: 22px;
+
+            text-align: center;
+
+            color: #93c5fd;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <h2>Loading Portfolio...</h2>
+    </div>
+
+    <div class="particles"></div>
+    <div class="cursor-glow"></div>
+    <div id="landing" class="hero">
+        <div class="aurora aurora1"></div>
+        <div class="aurora aurora2"></div>
+
+        <!-- CLOUDS -->
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+
+        <canvas id="rain"></canvas>
+        <div class="fog"></div>
+        <div class="fog fog2"></div>
+        <div class="flash" id="flash"></div>
+
+        <img src="farisi.jpeg">
+        <h1>Salman Farisi</h1>
+        <h2>Mahasiswa Teknik Informatika</h2>
+        <p class="hero-desc">
+            Frontend Developer • UI Enthusiast • Informatics Student
+        </p>
+
+        <div class="hero-status">
+            <span></span>
+            Available For Collaboration
+        </div>
+        <button onclick="flashEffect(); enterSite()">Lihat Profil Saya</button>
+    </div>
+
+    <div id="main" style="display:none;">
+
+        <nav>
+            <a onclick="flashEffect(); showPage('home')">Beranda</a>
+            <a onclick="showPage('profil', this)">Profil</a>
+            <a onclick="showPage('pendidikan', this)">Pendidikan</a>
+            <a onclick="showPage('keahlian', this)">Keahlian</a>
+            <a onclick="showPage('hobi', this)">Hobi</a>
+            <a onclick="showPage('project', this)">Project</a>
+            <a onclick="showPage('kontak', this)">Kontak</a>
+        </nav>
+
+        <div id="pages-container">
+
+            <div id="home" class="page active">
+                <div class="content">
+                    <h2>Beranda</h2>
+                    <div class="card">Selamat datang di portfolio saya.</div>
+
+                    <div class="nav-btn">
+                        <button onclick="flashEffect(); nextPage()">Berikutnya →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="profil" class="page">
+                <div class="content">
+                    <h2>Profil</h2>
+                    <div class="card">Saya Salman Farisi, seorang mahasiswa jurusan Teknik Informatika yang memiliki
+                        minat besar di dunia teknologi dan pengembangan digital.
+
+                        Saat ini saya sedang berada dalam tahap belajar dan mengembangkan kemampuan di bidang
+                        pemrograman dan coding, khususnya untuk membangun website dan aplikasi sederhana hingga
+                        menengah.
+
+                        Di luar aktivitas akademik, saya memiliki hobi gaming, yang juga membantu saya dalam melatih
+                        fokus, strategi, dan problem solving.
+
+                        Selain itu, saya juga aktif membuat konten affiliate, sebagai salah satu cara untuk belajar
+                        dunia digital marketing serta memahami bagaimana sistem promosi dan monetisasi online bekerja.
+
+                        Saya terus berusaha untuk meningkatkan skill, memperluas pengalaman, dan mengembangkan diri agar
+                        bisa menjadi seorang developer yang kompeten di masa depan.</div>
+
+                    <div class="nav-btn">
+                        <button onclick="prevPage()">← Sebelumnya</button>
+                        <button onclick="nextPage()">Berikutnya →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pendidikan" class="page">
+                <div class="content">
+                    <h2>Pendidikan</h2>
+
+                    <div class="edu-container">
+
+                        <div class="edu-card">
+                            <img src="min.jpeg">
+                            <div class="edu-info">
+                                <h3>MIN 40 PIDIE</h3>
+                            </div>
+                        </div>
+
+                        <div class="edu-card">
+                            <img src="mts.jpeg">
+                            <div class="edu-info">
+                                <h3>MTs DARUN NAJAH</h3>
+                            </div>
+                        </div>
+
+                        <div class="edu-card">
+                            <img src="mas.jpeg">
+                            <div class="edu-info">
+                                <h3>MAS DARUN NAJAH</h3>
+                            </div>
+                        </div>
+
+                        <div class="edu-card">
+                            <img src="kuliah.jpeg">
+                            <div class="edu-info">
+                                <h3>Universitas Jabal Ghafur</h3>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="nav-btn">
+                        <button onclick="prevPage()">← Sebelumnya</button>
+                        <button onclick="nextPage()">Berikutnya →</button>
+                    </div>
+                </div>
+            </div>
+            <div id="keahlian" class="page">
+                <div class="content">
+
+                    <h2>Keahlian</h2>
+
+                    <div class="skills-container">
+
+                        <div class="skill-box">
+                            <div class="skill-title">
+                                <span>Gaming</span>
+                                <span>90%</span>
+                            </div>
+
+                            <div class="skill-bar">
+                                <div class="skill-fill html"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-box">
+                            <div class="skill-title">
+                                <span>Content Affiliate</span>
+                                <span>85%</span>
+                            </div>
+
+                            <div class="skill-bar">
+                                <div class="skill-fill css"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-box">
+                            <div class="skill-title">
+                                <span>UI Design Dasar</span>
+                                <span>70%</span>
+                            </div>
+
+                            <div class="skill-bar">
+                                <div class="skill-fill js"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-box">
+                            <div class="skill-title">
+                                <span>Web Development</span>
+                                <span>80%</span>
+                            </div>
+
+                            <div class="skill-bar">
+                                <div class="skill-fill ui"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="nav-btn">
+                        <button onclick="prevPage()">← Sebelumnya</button>
+                        <button onclick="nextPage()">Berikutnya →</button>
+                    </div>
+
+                </div>
+            </div>
+            <div id="hobi" class="page">
+                <div class="content">
+
+                    <h2>Hobi</h2>
+
+                    <div class="edu-container">
+
+                        <div class="edu-card">
+                            <div class="edu-info">
+                                <h3>Gaming Strategy</h3>
+                                <p>
+                                    Melatih strategi, fokus, teamwork, dan kemampuan
+                                    problem solving melalui game.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="edu-card">
+                            <div class="edu-info">
+                                <h3>Digital Content</h3>
+                                <p>
+                                    Membuat konten affiliate dan mempelajari digital marketing
+                                    serta monetisasi online.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="nav-btn">
+                        <button onclick="prevPage()">← Sebelumnya</button>
+                        <button onclick="nextPage()">Berikutnya →</button>
+                    </div>
+
+                </div>
+            </div>
+            <div id="project" class="page">
+                <div class="content">
+                    <h2>Karya & Project</h2>
+
+                    <div class="edu-container">
+
+                        <a href="https://salmanfarisi-13.github.io/Donghua-Flixxx/" target="_blank" class="edu-card">
+                            <img src="donghua.jpg">
+                            <div class="edu-info">
+                                <h3>Donghua Flix</h3>
+                                <p>Klik untuk melihat website</p>
+                            </div>
+                        </a>
+
+                    </div>
+
+                    <div class="edu-container">
+
+                        <a href="https://salmanfarisi-13.github.io/playstation/" target="_blank" class="edu-card">
+                            <img src="playstation.jpg">
+                            <div class="edu-info">
+                                <h3>Playstation</h3>
+                                <p>Klik untuk melihat website</p>
+                            </div>
+                        </a>
+
+                    </div>
+
+                    <div class="nav-btn">
+                        <button onclick="prevPage()">← Sebelumnya</button>
+                        <button onclick="nextPage()">Berikutnya →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kontak" class="page">
+                <div class="content">
+                    <h2>Kontak</h2>
+
+                    <div class="edu-container">
+
+                        <!-- EMAIL -->
+                        <a href="mailto:salmanfarisi352@gmail.com" class="edu-card">
+                            <div class="edu-info">
+                                <h3>Email</h3>
+                                <p>salmanfarisi352@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <!-- WHATSAPP -->
+                        <a href="https://wa.me/6289525720450" target="_blank" class="edu-card">
+                            <div class="edu-info">
+                                <h3>WhatsApp</h3>
+                                <p>+62 89525720450</p>
+                            </div>
+                        </a>
+
+                        <!-- INSTAGRAM -->
+                        <a href="https://www.instagram.com/faariisyyy/" target="_blank" class="edu-card">
+                            <div class="edu-info">
+                                <h3>Instagram</h3>
+                                <p>@faariisyyy</p>
+                            </div>
+                        </a>
+
+
+                        <!-- TIKTOK -->
+                        <a href="https://www.tiktok.com/@outfit.kalcer4" target="_blank" class="edu-card">
+                            <div class="edu-info">
+                                <h3>TikTok</h3>
+                                <p>@outfit.kalcer4</p>
+                            </div>
+                        </a>
+
+                        <div class="nav-btn">
+                            <button onclick="goHome()">⌂ Kembali ke Awal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function enterSite() {
+                    document.getElementById('landing').style.display = 'none';
+                    document.getElementById('main').style.display = 'block';
+                }
+                function goHome() {
+                    document.getElementById('main').style.display = 'none';
+                    document.getElementById('landing').style.display = 'flex';
+
+                    currentIndex = 0;
+
+                    document.querySelectorAll('.page').forEach(page => {
+                        page.classList.remove('active');
+                    });
+
+                    document.getElementById('home').classList.add('active');
+                }
+                /* ===== PAGE SYSTEM ===== */
+                const pages = ['home', 'profil', 'pendidikan', 'keahlian', 'hobi', 'project', 'kontak'];
+                let currentIndex = 0;
+
+                function showPage(pageId, el = null) {
+                    let newIndex = pages.indexOf(pageId);
+                    let currentPage = document.querySelector('.page.active');
+                    let nextPage = document.getElementById(pageId);
+
+                    if (!currentPage || !nextPage) return;
+
+                    // arah animasi
+                    if (newIndex > currentIndex) {
+                        currentPage.classList.add('exit-left');
+                    } else if (newIndex < currentIndex) {
+                        currentPage.classList.add('exit-right');
+                    }
+
+                    setTimeout(() => {
+                        currentPage.classList.remove('active', 'exit-left', 'exit-right');
+                        nextPage.classList.add('active');
+
+                        currentIndex = newIndex;
+
+                        // update navbar active
+                        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                        if (el) el.classList.add('active');
+                    }, 300);
+                }
+
+                /* NEXT & PREV */
+                function nextPage() {
+                    if (currentIndex < pages.length - 1) {
+                        let next = currentIndex + 1;
+                        showPage(pages[next], document.querySelectorAll('nav a')[next]);
+                    }
+                }
+
+                function prevPage() {
+                    if (currentIndex > 0) {
+                        let prev = currentIndex - 1;
+                        showPage(pages[prev], document.querySelectorAll('nav a')[prev]);
+                    }
+                }
+
+                function flashEffect() {
+                    const f = document.getElementById('flash');
+                    f.style.transition = "none";
+                    f.style.opacity = 1;
+
+                    setTimeout(() => {
+                        f.style.transition = "opacity 0.3s ease";
+                        f.style.opacity = 0;
+                    }, 80);
+                }
+                // RAIN
+                // ===== CINEMATIC RAIN =====
+                const canvas = document.getElementById('rain');
+                const ctx = canvas.getContext('2d');
+
+                function resizeCanvas() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+
+                const rainDrops = [];
+                const rainCount = 450;
+
+                class RainDrop {
+                    constructor() {
+                        this.reset();
+                    }
+
+                    reset() {
+                        this.x = Math.random() * canvas.width;
+                        this.y = Math.random() * -canvas.height;
+
+                        this.length = 10 + Math.random() * 25;
+                        this.speed = 12 + Math.random() * 12;
+
+                        this.opacity = 0.08 + Math.random() * 0.25;
+                        this.thickness = Math.random() * 1.2;
+
+                        this.wind = -1 + Math.random() * 2;
+                    }
+
+                    update() {
+                        this.x += this.wind;
+                        this.y += this.speed;
+
+                        if (this.y > canvas.height) {
+                            this.reset();
+                            this.y = -20;
+                        }
+                    }
+
+                    draw() {
+                        ctx.beginPath();
+
+                        const gradient = ctx.createLinearGradient(
+                            this.x,
+                            this.y,
+                            this.x,
+                            this.y + this.length
+                        );
+
+                        gradient.addColorStop(0, `rgba(255,255,255,0)`);
+                        gradient.addColorStop(1, `rgba(180,220,255,${this.opacity})`);
+
+                        ctx.strokeStyle = gradient;
+                        ctx.lineWidth = this.thickness;
+
+                        ctx.moveTo(this.x, this.y);
+                        ctx.lineTo(this.x + this.wind, this.y + this.length);
+
+                        ctx.stroke();
+                    }
+                }
+
+                for (let i = 0; i < rainCount; i++) {
+                    rainDrops.push(new RainDrop());
+                }
+
+                function animateRain() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    rainDrops.forEach(drop => {
+                        drop.update();
+                        drop.draw();
+                    });
+
+                    requestAnimationFrame(animateRain);
+                }
+
+                animateRain();
+
+                // ===== REALISTIC LIGHTNING =====
+                function lightningEffect() {
+                    const flash = document.getElementById('flash');
+
+                    const randomTime = Math.random() * 8000 + 4000;
+
+                    setTimeout(() => {
+
+                        flash.style.transition = 'none';
+                        flash.style.opacity = 0.75;
+
+                        setTimeout(() => {
+                            flash.style.transition = 'opacity 0.25s ease';
+                            flash.style.opacity = 0;
+                        }, 80);
+
+                        // DOUBLE FLASH
+                        if (Math.random() > 0.5) {
+                            setTimeout(() => {
+                                flash.style.transition = 'none';
+                                flash.style.opacity = 0.4;
+
+                                setTimeout(() => {
+                                    flash.style.transition = 'opacity 0.3s ease';
+                                    flash.style.opacity = 0;
+                                }, 50);
+                            }, 150);
+                        }
+
+                        lightningEffect();
+
+                    }, randomTime);
+                }
+
+                lightningEffect();
+                const glow = document.querySelector('.cursor-glow');
+
+                window.addEventListener('mousemove', (e) => {
+                    glow.style.left = e.clientX + 'px';
+                    glow.style.top = e.clientY + 'px';
+                });
+                window.addEventListener('load', () => {
+                    const loader = document.getElementById('loader');
+
+                    setTimeout(() => {
+                        loader.style.opacity = '0';
+                        loader.style.visibility = 'hidden';
+                    }, 1200);
+                });
+            </script>
+
+</body>
+
+</html>
